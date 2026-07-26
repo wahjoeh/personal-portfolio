@@ -53,12 +53,16 @@
             </a>
 
             <a
-                href="@/assets/files/Wahyu Hendrawan CV.pdf"
-                download
+                href="/Wahyu-Hendrawan-CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 class="link-card cv-card"
             >
+
                 <i class="fa-solid fa-file-arrow-down"></i>
-                <strong>Download CV</strong>
+
+                <strong>View CV</strong>
+
             </a>
 
         </div>
