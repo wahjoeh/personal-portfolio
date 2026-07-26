@@ -1,0 +1,51 @@
+/* =====================================
+   LIGHT THEME
+===================================== */
+
+:root{
+
+    --bg:#F8FAFC;
+    --surface:#FFFFFF;
+    --surface-2:#EFF6FF;
+
+    --text:#111827;
+    --text-light:#6B7280;
+
+    --primary:#2563EB;
+    --primary-light:#60A5FA;
+
+    --border:#E5E7EB;
+
+    --shadow:
+
+        0 15px 45px rgba(15,23,42,.08);
+
+}
+
+/* =====================================
+   DARK THEME
+===================================== */
+
+body.dark{
+
+    --bg:#0F172A;
+
+    --surface:#1E293B;
+
+    --surface-2:#172554;
+
+    --text:#F8FAFC;
+
+    --text-light:#CBD5E1;
+
+    --primary:#3B82F6;
+
+    --primary-light:#60A5FA;
+
+    --border:#334155;
+
+    --shadow:
+
+        0 20px 55px rgba(0,0,0,.45);
+
+}

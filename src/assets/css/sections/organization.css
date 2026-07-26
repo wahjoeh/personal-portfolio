@@ -1,0 +1,884 @@
+/* =====================================================
+   ORGANIZATION SECTION
+===================================================== */
+
+.organization{
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:140px 8%;
+
+    background:
+
+        radial-gradient(
+            circle at top left,
+            color-mix(in srgb, var(--primary) 8%, transparent),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at bottom right,
+            color-mix(in srgb, var(--primary-light) 8%, transparent),
+            transparent 35%
+        ),
+
+        var(--bg);
+
+}
+
+/* =====================================================
+   DECORATION
+===================================================== */
+
+.organization::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-200px;
+
+    left:-160px;
+
+    width:480px;
+
+    height:480px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            color-mix(in srgb, var(--primary) 10%, transparent),
+            transparent 70%
+        );
+
+    filter:blur(90px);
+
+}
+
+.organization::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:-160px;
+
+    bottom:-200px;
+
+    width:440px;
+
+    height:440px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            color-mix(in srgb, var(--primary-light) 8%, transparent),
+            transparent 70%
+        );
+
+    filter:blur(90px);
+
+}
+
+/* =====================================================
+   SECTION TITLE
+===================================================== */
+
+.organization .section-title{
+
+    position:relative;
+
+    z-index:5;
+
+    text-align:center;
+
+    margin-bottom:80px;
+
+}
+
+.organization .section-title span{
+
+    display:inline-block;
+
+    padding:8px 18px;
+
+    border-radius:999px;
+
+    background:var(--surface-2);
+
+    color:var(--primary);
+
+    font-size:.9rem;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+.organization .section-title h2{
+
+    margin-top:24px;
+
+    font-size:3.2rem;
+
+    font-weight:800;
+
+    letter-spacing:-2px;
+
+    color:var(--text);
+
+}
+
+.organization .section-title p{
+
+    max-width:680px;
+
+    margin:22px auto 0;
+
+    line-height:1.9;
+
+    color:var(--text-light);
+
+    font-size:1.05rem;
+
+}
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.organization-container{
+
+    position:relative;
+
+    z-index:2;
+
+    width:100%;
+
+    max-width:880px;
+
+    margin:0 auto;
+
+}
+
+/* =====================================================
+   TIMELINE ITEM
+===================================================== */
+
+.org-item{
+
+    position:relative;
+
+    display:flex;
+
+    gap:28px;
+
+    align-items:flex-start;
+
+}
+
+/* =====================================================
+   MARKER (dot + connecting line)
+===================================================== */
+
+.org-marker{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    flex-shrink:0;
+
+}
+
+.org-dot{
+
+    width:54px;
+
+    height:54px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-shrink:0;
+
+    background:var(--surface-2);
+
+    color:var(--primary);
+
+    font-size:20px;
+
+    z-index:2;
+
+    transition:.35s;
+
+}
+
+/* Logo organisasi (menggantikan ikon FontAwesome kalau tersedia) */
+.org-dot.has-logo{
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    padding:10px;
+
+}
+
+.org-dot img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:contain;
+
+}
+
+.org-item:hover .org-dot{
+
+    background:var(--primary);
+
+    color:#fff;
+
+    transform:scale(1.08);
+
+    box-shadow:
+
+        0 12px 26px
+
+        color-mix(in srgb, var(--primary) 35%, transparent);
+
+}
+
+.org-item:hover .org-dot.has-logo{
+
+    background:var(--surface);
+
+    transform:scale(1.08);
+
+}
+
+.org-line{
+
+    width:3px;
+
+    flex:1;
+
+    margin:6px 0;
+
+    border-radius:999px;
+
+    background:linear-gradient(
+        to bottom,
+        var(--primary-light),
+        color-mix(in srgb, var(--primary) 30%, transparent)
+    );
+
+}
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.org-card{
+
+    position:relative;
+
+    flex:1;
+
+    padding:26px 28px;
+
+    margin-bottom:32px;
+
+    border-radius:24px;
+
+    background:color-mix(in srgb, var(--surface) 88%, transparent);
+
+    backdrop-filter:blur(24px);
+
+    border:1px solid color-mix(in srgb, var(--surface) 55%, transparent);
+
+    box-shadow:var(--shadow);
+
+    transition:
+
+        transform .35s ease,
+
+        box-shadow .35s ease,
+
+        border-color .35s ease;
+
+}
+
+.org-item:hover .org-card{
+
+    transform:translateY(-6px);
+
+    border-color:color-mix(in srgb, var(--primary) 25%, transparent);
+
+    box-shadow:
+
+        0 24px 55px
+
+        color-mix(in srgb, var(--primary) 14%, transparent);
+
+}
+
+/* =====================================================
+   CARD TOP
+===================================================== */
+
+.org-card-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+    gap:16px;
+
+    flex-wrap:wrap;
+
+}
+
+.org-card-top h3{
+
+    font-size:1.25rem;
+
+    font-weight:800;
+
+    color:var(--text);
+
+    line-height:1.3;
+
+    transition:.3s;
+
+}
+
+.org-item:hover .org-card-top h3{
+
+    color:var(--primary);
+
+}
+
+.org-card-top h4{
+
+    margin-top:4px;
+
+    color:var(--text-light);
+
+    font-size:.92rem;
+
+    font-weight:600;
+
+}
+
+.org-period{
+
+    flex-shrink:0;
+
+    padding:6px 14px;
+
+    border-radius:999px;
+
+    background:
+
+        color-mix(in srgb, var(--primary) 8%, transparent);
+
+    color:var(--primary);
+
+    font-size:.8rem;
+
+    font-weight:700;
+
+    white-space:nowrap;
+
+}
+
+/* =====================================================
+   DESCRIPTION
+===================================================== */
+
+.org-card p{
+
+    margin-top:14px;
+
+    color:var(--text-light);
+
+    line-height:1.8;
+
+    font-size:.92rem;
+
+}
+
+/* =====================================================
+   TAGS
+===================================================== */
+
+.org-tags{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:8px;
+
+    margin-top:18px;
+
+}
+
+.org-tags span{
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    background:var(--surface-2);
+
+    color:var(--primary);
+
+    font-size:11px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.org-tags span:hover{
+
+    background:var(--primary);
+
+    color:#fff;
+
+    transform:translateY(-2px);
+
+}
+
+/* =====================================================
+   FOOTER / SEE DETAILS BUTTON
+===================================================== */
+
+.org-footer{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    margin-top:20px;
+
+}
+
+.org-more{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:9px 16px;
+
+    border:none;
+
+    border-radius:999px;
+
+    background:
+
+        color-mix(in srgb, var(--primary) 8%, transparent);
+
+    color:var(--primary);
+
+    font-size:.85rem;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+.org-more i{
+
+    transition:.35s;
+
+}
+
+/* Berubah warna saat card di-hover, tidak harus tepat di tombol */
+.org-item:hover .org-more{
+
+    background:var(--primary);
+
+    color:#fff;
+
+}
+
+.org-item:hover .org-more i{
+
+    transform:translateX(3px);
+
+}
+
+.org-more:hover{
+
+    box-shadow:
+
+        0 12px 26px
+
+        color-mix(in srgb, var(--primary) 30%, transparent);
+
+}
+
+/* =====================================================
+   DETAIL (gallery + notes)
+===================================================== */
+
+.org-detail{
+
+    margin-top:22px;
+
+    padding-top:20px;
+
+    border-top:1px solid var(--border);
+
+}
+
+.org-gallery{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:12px;
+
+}
+
+.org-gallery img{
+
+    width:100%;
+
+    height:150px;
+
+    object-fit:cover;
+
+    border-radius:16px;
+
+    transition:.35s;
+
+    cursor:pointer;
+
+}
+
+.org-gallery img:hover{
+
+    transform:scale(1.04);
+
+}
+
+.org-detail-list{
+
+    margin-top:18px;
+
+    padding-left:18px;
+
+    color:var(--text-light);
+
+    line-height:1.9;
+
+    font-size:.9rem;
+
+}
+
+/* =====================================================
+   EXPAND TRANSITION
+===================================================== */
+
+.org-expand-enter-active,
+.org-expand-leave-active{
+
+    transition:all .35s ease;
+
+    overflow:hidden;
+
+}
+
+.org-expand-enter-from,
+.org-expand-leave-to{
+
+    opacity:0;
+
+    max-height:0;
+
+}
+
+.org-expand-enter-to,
+.org-expand-leave-from{
+
+    opacity:1;
+
+    max-height:600px;
+
+}
+
+/* =====================================================
+   CARD ANIMATION
+===================================================== */
+
+.org-item{
+
+    animation:orgFadeUp .8s ease both;
+
+}
+
+@keyframes orgFadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width:992px){
+
+    .organization{
+
+        padding:120px 6%;
+
+    }
+
+    .organization-container{
+
+        max-width:100%;
+
+    }
+}
+
+@media (max-width:768px){
+
+    .organization{
+
+        padding:100px 24px;
+
+    }
+
+    .organization .section-title h2{
+
+        font-size:2.6rem;
+
+    }
+
+    .org-item{
+
+        gap:18px;
+
+    }
+
+    .org-dot{
+
+        width:46px;
+
+        height:46px;
+
+        border-radius:14px;
+
+        font-size:17px;
+
+    }
+
+    .org-card{
+
+        padding:22px;
+
+        margin-bottom:24px;
+
+        border-radius:20px;
+
+    }
+
+    .org-card-top h3{
+
+        font-size:1.1rem;
+
+    }
+
+    .org-gallery{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+}
+
+@media (max-width:600px){
+
+    .org-card-top{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:8px;
+
+    }
+
+    .org-period{
+
+        font-size:.75rem;
+
+    }
+}
+
+@media (max-width:480px){
+
+    .organization{
+
+        padding:90px 20px;
+
+    }
+
+    .organization .section-title h2{
+
+        font-size:2.1rem;
+
+    }
+
+    .org-item{
+
+        gap:14px;
+
+    }
+
+    .org-dot{
+
+        width:42px;
+
+        height:42px;
+
+        font-size:15px;
+
+    }
+
+    .org-card{
+
+        padding:18px;
+
+    }
+
+    .org-card p{
+
+        font-size:.88rem;
+
+    }
+
+    .org-tags span{
+
+        font-size:10px;
+
+        padding:5px 10px;
+    }
+
+    .org-gallery{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .org-gallery img{
+
+        height:180px;
+
+    }
+
+    .org-footer{
+
+        justify-content:center;
+
+    }
+
+    .org-more{
+
+        width:100%;
+
+        justify-content:center;
+
+    }
+}
+
+/* =====================================================
+   TOUCH DEVICES
+===================================================== */
+
+@media (hover:none) and (pointer:coarse){
+
+    .org-item:hover .org-dot{
+
+        transform:none;
+
+        box-shadow:none;
+
+        background:var(--surface-2);
+
+        color:var(--primary);
+
+    }
+
+    .org-item:hover .org-dot.has-logo{
+
+        background:var(--surface);
+
+    }
+
+    .org-item:hover .org-card{
+
+        transform:none;
+
+    }
+
+    .org-item:hover .org-more{
+
+        background:
+
+            color-mix(in srgb, var(--primary) 8%, transparent);
+
+        color:var(--primary);
+
+    }
+}

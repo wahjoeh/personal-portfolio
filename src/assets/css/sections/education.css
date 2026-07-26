@@ -1,0 +1,1024 @@
+/* =====================================================
+   EDUCATION SECTION
+===================================================== */
+
+.education{
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:140px 8%;
+
+    background:
+
+        radial-gradient(
+            circle at top right,
+            color-mix(in srgb, var(--primary) 8%, transparent),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at bottom left,
+            color-mix(in srgb, var(--primary-light) 8%, transparent),
+            transparent 35%
+        ),
+
+        var(--surface);
+
+}
+
+/* =====================================================
+   DECORATION
+===================================================== */
+
+.education::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-220px;
+
+    right:-180px;
+
+    width:520px;
+
+    height:520px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+
+            circle,
+
+            color-mix(in srgb, var(--primary) 10%, transparent),
+
+            transparent 70%
+
+        );
+
+    filter:blur(90px);
+
+}
+
+.education::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:-180px;
+
+    bottom:-220px;
+
+    width:480px;
+
+    height:480px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+
+            circle,
+
+            color-mix(in srgb, var(--primary-light) 8%, transparent),
+
+            transparent 70%
+
+        );
+
+    filter:blur(90px);
+
+}
+
+/* =====================================================
+   SECTION TITLE
+===================================================== */
+
+.section-title{
+
+    position:relative;
+
+    z-index:5;
+
+    text-align:center;
+
+    margin-bottom:15px;
+
+}
+
+.section-title span{
+
+    display:inline-block;
+
+    padding:8px 18px;
+
+    border-radius:999px;
+
+    background:var(--surface-2);
+
+    color:var(--primary);
+
+    font-size:.9rem;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+.section-title h2{
+
+    margin-top:10px;
+
+    font-size:3.6rem;
+
+    font-weight:800;
+
+    letter-spacing:-2px;
+
+    color:var(--text);
+
+}
+
+.section-title p{
+
+    max-width:720px;
+
+    margin:10px auto 0;
+
+    line-height:1.9;
+
+    color:var(--text-light);
+
+    font-size:1.05rem;
+
+}
+
+/* =====================================================
+   TIMELINE
+===================================================== */
+
+.education-wrapper{
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+.timeline{
+
+    position:relative;
+
+    width:100%;
+
+    max-width:980px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    z-index:2;
+
+}
+
+/* ==========================================
+UNIVERSITY ROW
+========================================== */
+
+.university-row{
+
+    width:760px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-start;
+
+    gap:80px;
+
+    margin-top:20px;
+
+}
+
+.university-row .left{
+
+    margin:0;
+
+    transform:translateY(35px);
+
+}
+
+.university-row .right{
+
+    margin:0;
+
+    transform:translateY(-35px);
+
+}
+
+/* =====================================================
+   MAIN LINE
+===================================================== */
+
+.timeline::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    top:140px;
+
+    bottom:35px;
+
+    transform:translateX(-50%);
+
+    width:4px;
+
+    border-radius:999px;
+
+    background:linear-gradient(
+        to bottom,
+        var(--primary-light),
+        var(--primary)
+    );
+
+}
+
+/* =====================================================
+   CONNECTOR
+===================================================== */
+
+.timeline-line{
+
+    width:4px;
+
+    height:55px;
+
+    border-radius:999px;
+
+    background:
+
+        linear-gradient(
+
+            to bottom,
+
+            var(--primary-light),
+
+            var(--primary)
+
+        );
+
+}
+
+/* =====================================================
+   EDUCATION CARD
+===================================================== */
+
+.edu-card{
+
+    position:relative;
+
+    width:430px;
+
+    min-height:215px;
+
+    display:flex;
+
+    gap:22px;
+
+    padding:30px;
+
+    margin:30px 0;
+
+    border-radius:30px;
+
+    background:color-mix(in srgb, var(--surface) 88%, transparent);
+
+    backdrop-filter:blur(24px);
+
+    border:1px solid color-mix(in srgb, var(--surface) 55%, transparent);
+
+    box-shadow:var(--shadow);
+
+    transition:
+
+        transform .35s ease,
+
+        box-shadow .35s ease;
+
+    overflow:hidden;
+
+    z-index:5;
+
+}
+
+.edu-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+
+            120deg,
+
+            color-mix(in srgb, var(--primary) 6%, transparent),
+
+            transparent,
+
+            rgba(255,255,255,.12)
+
+        );
+
+    opacity:0;
+
+    transition:.35s;
+
+}
+
+.edu-card:hover::before{
+
+    opacity:1;
+
+}
+
+.edu-card:hover{
+
+    transform:
+
+        translateY(-10px)
+
+        scale(1.02);
+
+    box-shadow:
+
+        0 30px 70px color-mix(in srgb, var(--primary) 14%, transparent);
+
+}
+
+/* =====================================================
+   POSITION
+===================================================== */
+
+.latest{
+
+    margin-bottom:25px;
+
+}
+
+.left{
+
+    align-self:flex-start;
+
+    margin-right:120px;
+
+}
+
+.right{
+
+    align-self:flex-end;
+
+    margin-left:120px;
+
+}
+
+.center{
+
+    width:390px;
+
+    min-height:120px;
+
+}
+
+/* =====================================================
+   ICON
+===================================================== */
+
+.edu-icon{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:22px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-shrink:0;
+
+    background:var(--surface-2);
+
+    color:var(--primary);
+
+    font-size:30px;
+
+    transition:.35s;
+
+}
+
+.edu-card:hover .edu-icon{
+
+    transform:scale(1.08);
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.edu-content{
+
+    flex:1;
+
+}
+
+.edu-content small{
+
+    color:var(--primary);
+
+    font-size:.9rem;
+
+    font-weight:700;
+
+    letter-spacing:.4px;
+
+}
+
+.edu-content h3{
+
+    margin-top:10px;
+
+    font-size:1.55rem;
+
+    font-weight:800;
+
+    color:var(--text);
+
+    line-height:1.25;
+
+}
+
+.edu-content h4{
+
+    margin-top:8px;
+
+    color:var(--text-light);
+
+    font-size:1rem;
+
+    font-weight:600;
+
+}
+
+.edu-content p{
+
+    margin-top:16px;
+
+    line-height:1.8;
+
+    color:var(--text-light);
+
+    font-size:.95rem;
+
+}
+
+/* =====================================================
+   CENTER CARD
+===================================================== */
+
+.center .edu-content h3{
+
+    font-size:1.3rem;
+
+}
+
+.center .edu-content h4{
+
+    margin-top:6px;
+
+    font-size:.95rem;
+
+}
+
+/* =====================================================
+   BADGES
+===================================================== */
+
+.edu-badges{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+    margin-top:18px;
+
+}
+
+.edu-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    background:var(--surface-2);
+
+    color:var(--primary);
+
+    font-size:.82rem;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.edu-badge:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.edu-badge.success{
+
+    background:color-mix(in srgb, #16A34A 15%, var(--surface));
+
+    color:#16A34A;
+
+}
+
+.edu-badge.info{
+
+    background:var(--surface-2);
+
+    color:var(--primary);
+
+}
+
+/* =====================================================
+   GPA
+===================================================== */
+
+.edu-gpa{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-top:18px;
+
+    padding:12px 18px;
+
+    border-radius:18px;
+
+    background:var(--bg);
+
+    border:1px solid var(--border);
+
+    color:var(--text);
+
+    font-weight:700;
+
+    transition:.35s;
+
+}
+
+.edu-gpa i{
+
+    color:#F59E0B;
+
+    font-size:18px;
+
+}
+
+.edu-card:hover .edu-gpa{
+
+    border-color:var(--primary);
+
+}
+
+/* =====================================================
+   TAGS
+===================================================== */
+
+.edu-tags{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+    margin-top:22px;
+
+}
+
+.edu-tags span{
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    background:var(--surface-2);
+
+    color:var(--primary);
+
+    font-size:12px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.edu-tags span:hover{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+/* =====================================================
+   TIMELINE NODE
+===================================================== */
+
+.timeline-node{
+
+    width:22px;
+
+    height:22px;
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+    position:relative;
+
+    margin:15px 0 25px;
+
+    z-index:30;
+
+    box-shadow:
+
+        0 0 0 10px var(--surface),
+
+        0 0 35px color-mix(in srgb, var(--primary) 35%, transparent);
+
+}
+
+.timeline-node::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-8px;
+
+    border-radius:50%;
+
+    border:2px solid color-mix(in srgb, var(--primary) 18%, transparent);
+
+}
+
+/* =====================================================
+   BRANCH (huruf "Y") — bertemu di atas SMA, mekar ke
+   UNESA (kiri, lebih rendah) dan UT (kanan, lebih tinggi)
+===================================================== */
+
+.timeline-branch{
+
+    position:relative;
+
+    width:4px;
+
+    height:40px;
+
+    margin:0 auto;
+
+    z-index:2;
+
+    border-radius:999px;
+
+    /* batang bawah "Y" — lanjutan garis utama turun ke SMA */
+    background:linear-gradient(
+        to bottom,
+        var(--primary),
+        var(--primary-light)
+    );
+
+}
+
+/* Palang horizontal — tempat cabang kiri & kanan bertemu
+   dengan batang tegak di bawahnya, seperti garpu */
+.branch-bar{
+
+    position:absolute;
+
+    bottom:35px;
+    left:50%;
+
+    width:510px;
+    height:4px;
+
+    transform:translateX(-50%);
+
+    border-radius:999px;
+
+    background:var(--primary-light);
+
+}
+
+/* Gigi kiri -> UNESA (lebih pendek, card digeser turun 35px
+   jadi lebih dekat ke palang) */
+.branch-left{
+
+    position:absolute;
+
+    bottom:35px;
+    left:calc(50% - 255px - 2px);
+
+    width:4px;
+    height:40px;
+
+    border-radius:999px;
+
+    background:linear-gradient(
+        to top,
+        var(--primary),
+        var(--primary-light)
+    );
+
+}
+
+/* Gigi kanan -> UT (lebih panjang, card digeser naik 35px
+   jadi lebih jauh dari palang) */
+.branch-right{
+
+    position:absolute;
+
+    bottom:35px;
+    left:calc(50% + 255px - 2px);
+
+    width:4px;
+    height:110px;
+
+    border-radius:999px;
+
+    background:linear-gradient(
+        to top,
+        var(--primary),
+        var(--primary-light)
+    );
+
+}
+
+/* Titik di tengah — persis di perempatan batang tegak & palang */
+.branch-hub{
+
+    position:absolute;
+
+    bottom:31px;
+    left:50%;
+
+    width:12px;
+    height:12px;
+
+    transform:translateX(-50%);
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+    box-shadow:
+        0 0 0 6px var(--surface),
+        0 0 18px color-mix(in srgb, var(--primary) 40%, transparent);
+
+    z-index:4;
+
+}
+
+/* =====================================================
+   SMALL CARDS
+===================================================== */
+
+.center{
+
+    justify-content:flex-start;
+
+}
+
+.center .edu-icon{
+
+    width:58px;
+
+    height:58px;
+
+    font-size:22px;
+
+}
+
+.center .edu-content h3{
+
+    font-size:1.25rem;
+
+}
+
+.center .edu-content h4{
+
+    font-size:.92rem;
+
+    margin-top:6px;
+
+}
+
+/* =====================================================
+   UNIVERSITY LOGO
+===================================================== */
+
+.edu-logo{
+
+    width:72px;
+
+    height:72px;
+
+    flex-shrink:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:22px;
+
+    background:var(--surface);
+
+    border:1px solid color-mix(in srgb, var(--border) 90%, transparent);
+
+    box-shadow:var(--shadow);
+
+    overflow:hidden;
+
+    transition:.35s;
+
+}
+
+.edu-logo img{
+
+    width:54px;
+
+    height:54px;
+
+    object-fit:contain;
+
+    transition:.35s;
+
+}
+
+.edu-card:hover .edu-logo{
+
+    transform:
+
+        translateY(-4px)
+
+        scale(1.05);
+
+}
+
+.edu-card:hover .edu-logo img{
+
+    transform:scale(1.08);
+
+}
+
+/* ==========================================
+START POINT
+========================================== */
+
+.timeline-start{
+
+    position:relative;
+
+    width:28px;
+
+    height:28px;
+
+    margin-top:15px;
+
+    margin-bottom:10px;
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+    box-shadow:
+
+        0 0 0 10px var(--surface),
+
+        0 0 35px color-mix(in srgb, var(--primary) 35%, transparent);
+
+}
+
+.timeline-start::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-55px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:4px;
+
+    height:55px;
+
+    background:linear-gradient(
+        to bottom,
+        var(--primary-light),
+        var(--primary)
+    );
+
+}
+
+.timeline-start span{
+
+    position:absolute;
+
+    bottom:-42px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    padding:8px 18px;
+
+    border-radius:999px;
+
+    background:var(--surface-2);
+
+    color:var(--primary);
+
+    font-size:12px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+}
+
+.timeline-end{
+
+    width:22px;
+
+    height:22px;
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+    margin-top:18px;
+
+    box-shadow:
+        0 0 0 8px var(--surface),
+        0 0 25px color-mix(in srgb, var(--primary) 25%, transparent);
+
+}

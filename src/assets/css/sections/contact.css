@@ -1,0 +1,462 @@
+/* =====================================================
+   CONTACT SECTION
+===================================================== */
+
+.contact{
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:140px 8%;
+
+    background:
+
+        radial-gradient(
+            circle at top right,
+            color-mix(in srgb, var(--primary) 8%, transparent),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at bottom left,
+            color-mix(in srgb, var(--primary-light) 8%, transparent),
+            transparent 35%
+        ),
+
+        var(--surface);
+
+}
+
+/* =====================================================
+   DECORATION
+===================================================== */
+
+.contact::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-220px;
+
+    right:-180px;
+
+    width:500px;
+
+    height:500px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            color-mix(in srgb, var(--primary) 10%, transparent),
+            transparent 70%
+        );
+
+    filter:blur(90px);
+
+}
+
+.contact::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:-180px;
+
+    bottom:-220px;
+
+    width:460px;
+
+    height:460px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            color-mix(in srgb, var(--primary-light) 8%, transparent),
+            transparent 70%
+        );
+
+    filter:blur(90px);
+
+}
+
+/* =====================================================
+   SECTION TITLE
+===================================================== */
+
+.contact .section-title{
+
+    position:relative;
+
+    z-index:5;
+
+    text-align:center;
+
+    margin-bottom:70px;
+
+}
+
+.contact .section-title span{
+
+    display:inline-block;
+
+    padding:8px 18px;
+
+    border-radius:999px;
+
+    background:var(--surface-2);
+
+    color:var(--primary);
+
+    font-size:.9rem;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+.contact .section-title h2{
+
+    margin-top:24px;
+
+    font-size:3.4rem;
+
+    font-weight:800;
+
+    letter-spacing:-2px;
+
+    color:var(--text);
+
+}
+
+.contact .section-title p{
+
+    max-width:620px;
+
+    margin:22px auto 0;
+
+    line-height:1.9;
+
+    color:var(--text-light);
+
+    font-size:1.05rem;
+
+}
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.contact-container{
+
+    position:relative;
+
+    z-index:2;
+
+    width:100%;
+
+    max-width:900px;
+
+    margin:0 auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:24px;
+
+}
+
+/* =====================================================
+   CONTACT CARD
+===================================================== */
+
+.contact-card{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:26px 24px;
+
+    border-radius:26px;
+
+    text-decoration:none;
+
+    overflow:hidden;
+
+    background:color-mix(in srgb, var(--surface) 88%, transparent);
+
+    backdrop-filter:blur(24px);
+
+    border:1px solid color-mix(in srgb, var(--surface) 55%, transparent);
+
+    box-shadow:var(--shadow);
+
+    transition:
+
+        transform .35s ease,
+
+        box-shadow .35s ease,
+
+        border-color .35s ease;
+
+}
+
+.contact-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+/* =====================================================
+   ICON
+===================================================== */
+
+.contact-icon{
+
+    width:56px;
+
+    height:56px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-shrink:0;
+
+    font-size:24px;
+
+    color:#fff;
+
+    transition:transform .35s ease;
+
+}
+
+.contact-card:hover .contact-icon{
+
+    transform:scale(1.1) rotate(-6deg);
+
+}
+
+/* =====================================================
+   BRAND COLORS
+===================================================== */
+
+.contact-card.whatsapp .contact-icon{
+
+    background:linear-gradient(135deg,#25D366,#128C7E);
+
+}
+
+.contact-card.whatsapp:hover{
+
+    border-color:color-mix(in srgb, #25D366 40%, transparent);
+
+    box-shadow:
+
+        0 24px 55px
+
+        color-mix(in srgb, #25D366 22%, transparent);
+
+}
+
+.contact-card.instagram .contact-icon{
+
+    background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF,#515BD4);
+
+}
+
+.contact-card.instagram:hover{
+
+    border-color:color-mix(in srgb, #DD2A7B 40%, transparent);
+
+    box-shadow:
+
+        0 24px 55px
+
+        color-mix(in srgb, #DD2A7B 22%, transparent);
+
+}
+
+.contact-card.telegram .contact-icon{
+
+    background:linear-gradient(135deg,#2AABEE,#229ED9);
+
+}
+
+.contact-card.telegram:hover{
+
+    border-color:color-mix(in srgb, #2AABEE 40%, transparent);
+
+    box-shadow:
+
+        0 24px 55px
+
+        color-mix(in srgb, #2AABEE 22%, transparent);
+
+}
+
+/* =====================================================
+   INFO
+===================================================== */
+
+.contact-info{
+
+    flex:1;
+
+    min-width:0;
+
+}
+
+.contact-info h3{
+
+    font-size:1.1rem;
+
+    font-weight:800;
+
+    color:var(--text);
+
+}
+
+.contact-info p{
+
+    margin-top:4px;
+
+    color:var(--text-light);
+
+    font-size:.86rem;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+}
+
+/* =====================================================
+   ARROW
+===================================================== */
+
+.contact-arrow{
+
+    font-size:14px;
+
+    color:var(--text-light);
+
+    flex-shrink:0;
+
+    transition:.35s;
+
+}
+
+.contact-card:hover .contact-arrow{
+
+    color:var(--primary);
+
+    transform:translate(3px,-3px);
+
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width:900px){
+
+    .contact-container{
+
+        grid-template-columns:1fr;
+
+        max-width:460px;
+
+    }
+}
+
+@media (max-width:768px){
+
+    .contact{
+
+        padding:110px 24px;
+
+    }
+
+    .contact .section-title h2{
+
+        font-size:2.6rem;
+
+    }
+}
+
+@media (max-width:480px){
+
+    .contact{
+
+        padding:90px 20px;
+
+    }
+
+    .contact .section-title h2{
+
+        font-size:2.1rem;
+
+    }
+
+    .contact-card{
+
+        padding:20px;
+
+        border-radius:22px;
+
+    }
+
+    .contact-icon{
+
+        width:48px;
+
+        height:48px;
+
+        font-size:20px;
+
+        border-radius:16px;
+    }
+}
+
+/* =====================================================
+   TOUCH DEVICES
+===================================================== */
+
+@media (hover:none) and (pointer:coarse){
+
+    .contact-card:hover{
+
+        transform:none;
+
+    }
+
+    .contact-card:hover .contact-icon{
+
+        transform:none;
+
+    }
+}

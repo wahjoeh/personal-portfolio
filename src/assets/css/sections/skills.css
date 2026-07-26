@@ -1,0 +1,694 @@
+/* =====================================================
+   SKILLS SECTION
+===================================================== */
+
+.skills{
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:140px 8%;
+
+    background:
+
+        radial-gradient(
+            circle at top right,
+            color-mix(in srgb, var(--primary) 8%, transparent),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at bottom left,
+            color-mix(in srgb, var(--primary-light) 8%, transparent),
+            transparent 35%
+        ),
+
+        var(--surface);
+
+}
+
+/* =====================================================
+   DECORATION
+===================================================== */
+
+.skills::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-220px;
+
+    right:-180px;
+
+    width:520px;
+
+    height:520px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            color-mix(in srgb, var(--primary) 10%, transparent),
+            transparent 70%
+        );
+
+    filter:blur(90px);
+
+}
+
+.skills::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:-180px;
+
+    bottom:-220px;
+
+    width:480px;
+
+    height:480px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            color-mix(in srgb, var(--primary-light) 8%, transparent),
+            transparent 70%
+        );
+
+    filter:blur(90px);
+
+}
+
+/* =====================================================
+   SECTION TITLE
+===================================================== */
+
+.skills .section-title{
+
+    position:relative;
+
+    z-index:5;
+
+    text-align:center;
+
+    margin-bottom:80px;
+
+}
+
+.skills .section-title span{
+
+    display:inline-block;
+
+    padding:8px 18px;
+
+    border-radius:999px;
+
+    background:var(--surface-2);
+
+    color:var(--primary);
+
+    font-size:.9rem;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+.skills .section-title h2{
+
+    margin-top:24px;
+
+    font-size:3.4rem;
+
+    font-weight:800;
+
+    letter-spacing:-2px;
+
+    color:var(--text);
+
+}
+
+.skills .section-title p{
+
+    max-width:680px;
+
+    margin:22px auto 0;
+
+    line-height:1.9;
+
+    color:var(--text-light);
+
+    font-size:1.05rem;
+
+}
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.skills-container{
+
+    position:relative;
+
+    z-index:2;
+
+    width:100%;
+
+    max-width:1100px;
+
+    margin:0 auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:70px;
+
+}
+
+/* =====================================================
+   GROUP TITLE
+===================================================== */
+
+.group-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    font-size:1.4rem;
+
+    font-weight:800;
+
+    color:var(--text);
+
+    margin-bottom:32px;
+
+}
+
+.group-title i{
+
+    width:42px;
+
+    height:42px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:14px;
+
+    background:var(--surface-2);
+
+    color:var(--primary);
+
+    font-size:17px;
+
+}
+
+/* =====================================================
+   CORE COMPETENCIES
+===================================================== */
+
+.competency-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:22px;
+
+}
+
+.competency-card{
+
+    position:relative;
+
+    padding:28px 24px;
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    background:color-mix(in srgb, var(--surface) 88%, transparent);
+
+    backdrop-filter:blur(24px);
+
+    border:1px solid color-mix(in srgb, var(--surface) 55%, transparent);
+
+    box-shadow:var(--shadow);
+
+    transition:
+
+        transform .35s ease,
+
+        box-shadow .35s ease,
+
+        border-color .35s ease;
+
+}
+
+.competency-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+            120deg,
+            color-mix(in srgb, var(--primary) 6%, transparent),
+            transparent,
+            rgba(255,255,255,.12)
+        );
+
+    opacity:0;
+
+    transition:.35s;
+
+}
+
+.competency-card:hover::before{
+
+    opacity:1;
+
+}
+
+.competency-card:hover{
+
+    transform:translateY(-8px);
+
+    border-color:color-mix(in srgb, var(--primary) 25%, transparent);
+
+    box-shadow:
+
+        0 26px 60px
+
+        color-mix(in srgb, var(--primary) 14%, transparent);
+
+}
+
+.competency-icon{
+
+    width:56px;
+
+    height:56px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:var(--surface-2);
+
+    color:var(--primary);
+
+    font-size:24px;
+
+    transition:.35s;
+
+}
+
+.competency-card:hover .competency-icon{
+
+    background:var(--primary);
+
+    color:#fff;
+
+    transform:scale(1.08) rotate(-6deg);
+
+}
+
+.competency-card h4{
+
+    position:relative;
+
+    margin-top:18px;
+
+    font-size:1.05rem;
+
+    font-weight:800;
+
+    color:var(--text);
+
+    line-height:1.35;
+
+}
+
+.competency-card p{
+
+    position:relative;
+
+    margin-top:12px;
+
+    color:var(--text-light);
+
+    line-height:1.75;
+
+    font-size:.88rem;
+
+}
+
+/* =====================================================
+   TECHNICAL SKILLS — BARS
+===================================================== */
+
+.skill-bars{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:26px 40px;
+
+}
+
+.skill-bar-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:10px;
+
+}
+
+.skill-name{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:var(--text);
+
+    font-weight:700;
+
+    font-size:.95rem;
+
+}
+
+.skill-name i{
+
+    color:var(--primary);
+
+    font-size:16px;
+
+    width:20px;
+
+    text-align:center;
+
+}
+
+.skill-level{
+
+    color:var(--text-light);
+
+    font-size:.8rem;
+
+    font-weight:600;
+
+}
+
+.skill-track{
+
+    position:relative;
+
+    width:100%;
+
+    height:10px;
+
+    border-radius:999px;
+
+    background:var(--surface-2);
+
+    overflow:hidden;
+
+}
+
+.skill-fill{
+
+    position:relative;
+
+    height:100%;
+
+    border-radius:999px;
+
+    background:linear-gradient(
+        to right,
+        var(--primary),
+        var(--primary-light)
+    );
+
+    transition:width 1.1s cubic-bezier(.16,1,.3,1);
+
+}
+
+.skill-fill::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+        110deg,
+        transparent 30%,
+        rgba(255,255,255,.35),
+        transparent 70%
+    );
+
+    background-size:200% 100%;
+
+    animation:shimmer 2.4s ease-in-out infinite;
+
+}
+
+@keyframes shimmer{
+
+    0%{
+
+        background-position:200% 0;
+
+    }
+
+    100%{
+
+        background-position:-200% 0;
+
+    }
+
+}
+
+/* =====================================================
+   LANGUAGES
+===================================================== */
+
+.language-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:20px;
+
+}
+
+.language-card{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:22px 24px;
+
+    border-radius:22px;
+
+    background:color-mix(in srgb, var(--surface) 88%, transparent);
+
+    backdrop-filter:blur(24px);
+
+    border:1px solid color-mix(in srgb, var(--surface) 55%, transparent);
+
+    box-shadow:var(--shadow);
+
+    transition:.35s;
+
+}
+
+.language-card:hover{
+
+    transform:translateY(-6px);
+
+    border-color:color-mix(in srgb, var(--primary) 25%, transparent);
+}
+
+.language-flag{
+
+    font-size:34px;
+
+    line-height:1;
+
+}
+
+.language-card h4{
+
+    font-size:1.05rem;
+
+    font-weight:800;
+
+    color:var(--text);
+
+}
+
+.language-card p{
+
+    margin-top:4px;
+
+    color:var(--text-light);
+
+    font-size:.85rem;
+
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width:992px){
+
+    .skills{
+
+        padding:120px 6%;
+
+    }
+
+    .competency-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+}
+
+@media (max-width:768px){
+
+    .skills{
+
+        padding:100px 24px;
+
+    }
+
+    .skills .section-title h2{
+
+        font-size:2.6rem;
+
+    }
+
+    .skills-container{
+
+        gap:56px;
+
+    }
+
+    .competency-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .skill-bars{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .language-grid{
+
+        grid-template-columns:1fr;
+
+    }
+}
+
+@media (max-width:480px){
+
+    .skills{
+
+        padding:90px 20px;
+
+    }
+
+    .skills .section-title h2{
+
+        font-size:2.1rem;
+
+    }
+
+    .competency-card{
+
+        padding:22px 20px;
+
+    }
+
+    .group-title{
+
+        font-size:1.2rem;
+
+    }
+}
+
+/* =====================================================
+   TOUCH DEVICES
+===================================================== */
+
+@media (hover:none) and (pointer:coarse){
+
+    .competency-card:hover{
+
+        transform:none;
+
+    }
+
+    .competency-card:hover .competency-icon{
+
+        transform:none;
+
+        background:var(--surface-2);
+
+        color:var(--primary);
+
+    }
+
+    .language-card:hover{
+
+        transform:none;
+
+    }
+}
