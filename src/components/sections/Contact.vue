@@ -44,8 +44,8 @@
 const contacts = [
   {
     name: "WhatsApp",
-    handle: "+62 851-5605-6085",
-    link: "https://wa.me/6285156056085",
+    handle: "+62 851-5605-6084",
+    link: "https://wa.me/6285156056084",
     icon: "fa-brands fa-whatsapp",
     className: "whatsapp"
   },
