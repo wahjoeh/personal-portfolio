@@ -1,95 +1,101 @@
 <template>
-  <section class="skills" id="skills">
-    <div class="section-title">
-      <span>Skills</span>
-      <h2>What I Bring to the Table</h2>
-      <p>
-        A mix of technical ability, teaching expertise, and soft skills
-        sharpened through classrooms, organizations, and real projects.
-      </p>
-    </div>
+  <div class="page">
+    <PageHeader eyebrow="Skills" index="01 / 07">
+      <template #title>What I bring to <em>the table.</em></template>
+      A mix of technical ability, teaching expertise, and soft skills sharpened
+      through classrooms, organizations, and real projects.
+    </PageHeader>
 
-    <div class="skills-container">
-      <!-- CORE COMPETENCIES -->
-      <div class="skills-group">
-        <h3 class="group-title">
-          <i class="fa-solid fa-star"></i>
-          Core Competencies
-        </h3>
+    <!-- CORE COMPETENCIES -->
+    <section class="section skills-section">
+      <div class="container">
+        <div class="skills-head">
+          <span class="eyebrow">Core competencies</span>
+        </div>
 
-        <div class="competency-grid">
-          <div
-            v-for="item in competencies"
+        <div class="comp-grid">
+          <article
+            v-for="(item, i) in competencies"
             :key="item.title"
-            class="competency-card"
+            class="card card-hover comp-card"
+            v-reveal="i * 70"
+            v-spotlight
           >
-            <div class="competency-icon">
-              <i :class="item.icon"></i>
+            <div class="comp-top">
+              <span class="comp-icon"><i :class="item.icon"></i></span>
+              <span class="comp-index">0{{ i + 1 }}</span>
             </div>
-            <h4>{{ item.title }}</h4>
+            <h3>{{ item.title }}</h3>
             <p>{{ item.description }}</p>
-          </div>
+          </article>
         </div>
       </div>
+    </section>
 
-      <!-- TECHNICAL SKILLS -->
-      <div class="skills-group" ref="techGroupRef">
-        <h3 class="group-title">
-          <i class="fa-solid fa-code"></i>
-          Technical Skills
-        </h3>
-
-        <div class="skill-bars">
-          <div
-            v-for="tech in technicalSkills"
-            :key="tech.name"
-            class="skill-bar"
-          >
-            <div class="skill-bar-top">
-              <span class="skill-name">
-                <i :class="tech.icon"></i>
-                {{ tech.name }}
-              </span>
-              <span class="skill-level">{{ tech.level }}</span>
-            </div>
-
-            <div class="skill-track">
-              <div
-                class="skill-fill"
-                :style="{ width: barsVisible ? tech.percent + '%' : '0%' }"
-              ></div>
-            </div>
+    <!-- TECHNICAL + LANGUAGES -->
+    <section class="section skills-section skills-tech">
+      <div class="container tech-grid">
+        <div ref="techGroupRef">
+          <div class="skills-head">
+            <span class="eyebrow">Technical skills</span>
           </div>
-        </div>
-      </div>
 
-      <!-- LANGUAGES -->
-      <div class="skills-group">
-        <h3 class="group-title">
-          <i class="fa-solid fa-language"></i>
-          Languages
-        </h3>
-
-        <div class="language-grid">
-          <div
-            v-for="lang in languages"
-            :key="lang.name"
-            class="language-card"
-          >
-            <span class="language-flag">{{ lang.flag }}</span>
-            <div>
-              <h4>{{ lang.name }}</h4>
-              <p>{{ lang.level }}</p>
+          <div class="bars">
+            <div v-for="(tech, i) in technicalSkills" :key="tech.name" class="bar">
+              <div class="bar-top">
+                <span class="bar-name">
+                  <i :class="tech.icon"></i>
+                  {{ tech.name }}
+                </span>
+                <span class="bar-level">{{ tech.level }}</span>
+              </div>
+              <div class="bar-track">
+                <div
+                  class="bar-fill"
+                  :style="{
+                    transform: `scaleX(${barsVisible ? tech.percent / 100 : 0})`,
+                    transitionDelay: `${i * 80}ms`
+                  }"
+                ></div>
+              </div>
             </div>
           </div>
         </div>
+
+        <div>
+          <div class="skills-head">
+            <span class="eyebrow">Languages</span>
+          </div>
+
+          <div class="lang-list">
+            <article
+              v-for="(lang, i) in languages"
+              :key="lang.name"
+              class="card lang-card"
+              v-reveal="i * 100"
+            >
+              <span class="lang-code">{{ lang.code }}</span>
+              <div>
+                <h3>{{ lang.name }}</h3>
+                <p>{{ lang.level }}</p>
+                <RouterLink v-if="lang.cert" to="/certifications" class="lang-cert">
+                  <i class="fa-solid fa-award"></i>
+                  {{ lang.cert }}
+                  <i class="fa-solid fa-arrow-right"></i>
+                </RouterLink>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </template>
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from "vue"
+import PageHeader from "@/components/ui/PageHeader.vue"
+import { toefl } from "@/data/certifications"
 
 /* ======================================================
    ANIMATE BARS ON SCROLL INTO VIEW
@@ -107,17 +113,13 @@ onMounted(() => {
         observer.disconnect()
       }
     },
-    { threshold: 0.3 }
+    { threshold: 0.25 }
   )
 
-  if (techGroupRef.value) {
-    observer.observe(techGroupRef.value)
-  }
+  if (techGroupRef.value) observer.observe(techGroupRef.value)
 })
 
-onBeforeUnmount(() => {
-  if (observer) observer.disconnect()
-})
+onBeforeUnmount(() => observer?.disconnect())
 
 /* ======================================================
    CORE COMPETENCIES
@@ -158,13 +160,14 @@ const competencies = [
 
 /* ======================================================
    TECHNICAL SKILLS
-   Sesuaikan "percent" dengan penilaian kamu sendiri.
+   Adjust "percent" to your own assessment.
 ====================================================== */
 
 const technicalSkills = [
   { name: "Vue.js", icon: "fa-brands fa-vuejs", level: "Advanced", percent: 88 },
   { name: "JavaScript", icon: "fa-brands fa-js", level: "Advanced", percent: 85 },
   { name: "CSS", icon: "fa-brands fa-css3-alt", level: "Advanced", percent: 85 },
+  { name: "Supabase & PostgreSQL", icon: "fa-solid fa-database", level: "Intermediate", percent: 72 },
   { name: "Firebase", icon: "fa-solid fa-fire", level: "Intermediate", percent: 70 },
   { name: "Python", icon: "fa-brands fa-python", level: "Intermediate", percent: 65 },
   { name: "R", icon: "fa-solid fa-chart-simple", level: "Intermediate", percent: 60 },
@@ -176,7 +179,7 @@ const technicalSkills = [
 ====================================================== */
 
 const languages = [
-  { name: "Indonesian", level: "Native", flag: "ɪᴅ" },
-  { name: "English", level: "Professional Working Proficiency", flag: "ᴇɴ" }
+  { name: "English", level: "Professional working proficiency", code: "EN", cert: `${toefl.name} ${toefl.score} · ${toefl.issuer}` },
+  { name: "Indonesian", level: "Native speaker", code: "ID" }
 ]
 </script>

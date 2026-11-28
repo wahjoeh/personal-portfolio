@@ -1,175 +1,128 @@
 <template>
-  <section class="project" id="project">
-    <div class="section-title">
-      <span>Portfolio</span>
-      <h2>Featured Projects</h2>
-      <p>
-        A selection of web platforms I've built — from TOEFL simulation
-        systems to computer-based test platforms for schools.
-      </p>
-    </div>
+  <div class="page">
+    <PageHeader eyebrow="Portfolio" index="02 / 07">
+      <template #title>Featured <em>projects.</em></template>
+      A selection of web platforms I've built — from TOEFL simulation systems
+      to computer-based test platforms for schools.
+    </PageHeader>
 
-    <div class="project-container">
-      <article
-        v-for="proj in projects"
-        :key="proj.id"
-        class="proj-card"
-        :class="{ featured: proj.featured }"
-      >
-        <!-- THUMBNAIL -->
-        <div class="proj-thumb">
-          <img :src="proj.image" :alt="proj.title">
+    <section class="section proj-section">
+      <div class="container">
+        <article
+          v-for="(proj, i) in projects"
+          :key="proj.id"
+          class="proj"
+          :class="{ reverse: i % 2 === 1 }"
+          v-reveal
+        >
+          <!-- VISUAL -->
+          <div class="proj-visual">
+            <div class="browser">
+              <div class="browser-bar">
+                <span></span><span></span><span></span>
+                <small>{{ proj.url || proj.title }}</small>
+              </div>
+              <button
+                v-if="proj.gallery?.length"
+                class="browser-shot proj-shot-btn"
+                :aria-label="`Open ${proj.title} screenshots`"
+                @click="openGallery(proj, 0)"
+              >
+                <img :src="proj.image" :alt="proj.title" loading="lazy">
+                <span class="proj-shot-tag"><i class="fa-solid fa-expand"></i> {{ proj.gallery.length }} screenshots</span>
+              </button>
+              <div v-else class="browser-shot">
+                <img :src="proj.image" :alt="proj.title" loading="lazy">
+              </div>
+            </div>
 
-          <span v-if="proj.featured" class="proj-badge">
-            <i class="fa-solid fa-star"></i>
-            Featured
-          </span>
-        </div>
+            <div
+              v-if="proj.gallery?.length"
+              class="proj-thumbs"
+              :style="{ '--thumbs': proj.gallery.length }"
+            >
+              <button
+                v-for="(shot, s) in proj.gallery"
+                :key="shot.src"
+                class="proj-thumb"
+                :aria-label="`Open screenshot: ${shot.caption}`"
+                @click="openGallery(proj, s)"
+              >
+                <img :src="shot.src" :alt="shot.caption" loading="lazy">
+              </button>
+            </div>
 
-        <!-- BODY -->
-        <div class="proj-body">
-          <small>{{ proj.subtitle }}</small>
-          <h3>{{ proj.title }}</h3>
-          <p>{{ proj.description }}</p>
-
-          <!-- TECH STACK -->
-          <div class="proj-stack">
-            <span v-for="tech in proj.techStack" :key="tech">
-              {{ tech }}
+            <span v-if="proj.featured" class="proj-badge">
+              <i class="fa-solid fa-star"></i>
+              Featured
             </span>
           </div>
 
-          <!-- FEATURES -->
-          <ul class="proj-features">
-            <li v-for="feature in proj.features" :key="feature">
-              <i class="fa-solid fa-circle-check"></i>
-              {{ feature }}
-            </li>
-          </ul>
+          <!-- BODY -->
+          <div class="proj-body">
+            <span class="proj-index">0{{ i + 1 }}</span>
+            <small class="proj-subtitle">{{ proj.subtitle }}</small>
+            <h2>{{ proj.title }}</h2>
+            <p>{{ proj.description }}</p>
 
-          <!-- LINKS -->
-          <div class="proj-links">
-            <a
-              :href="proj.demoLink"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="proj-btn primary"
-            >
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              Live Demo
-            </a>
+            <ul class="proj-features">
+              <li v-for="feature in proj.features" :key="feature">
+                <i class="fa-solid fa-check"></i>
+                {{ feature }}
+              </li>
+            </ul>
 
-            <a
-              :href="proj.codeLink"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="proj-btn"
-            >
-              <i class="fa-brands fa-github"></i>
-              View Code
-            </a>
+            <div class="chips">
+              <span v-for="tech in proj.techStack" :key="tech" class="chip">{{ tech }}</span>
+            </div>
+
+            <div class="proj-links">
+              <a
+                v-if="proj.demoLink"
+                :href="proj.demoLink"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                Visit live site
+                <i class="fa-solid fa-arrow-right i-ne"></i>
+              </a>
+
+              <a
+                v-if="proj.codeLink"
+                :href="proj.codeLink"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+              >
+                <i class="fa-brands fa-github"></i>
+                View code
+              </a>
+
+              <span v-if="!proj.demoLink && !proj.codeLink" class="proj-private">
+                <i class="fa-solid fa-lock"></i>
+                Private deployment — demo available on request
+              </span>
+            </div>
           </div>
-        </div>
-      </article>
-    </div>
-  </section>
+        </article>
+      </div>
+    </section>
+  </div>
 </template>
 
 <script setup>
-/* ======================================================
-   IMAGES
-   Ganti path/nama file sesuai screenshot proyek kamu.
-====================================================== */
+import PageHeader from "@/components/ui/PageHeader.vue"
+import projects from "@/data/projects"
+import { useLightbox } from "@/composables/useLightbox"
 
-import tepExerciseImg from "@/assets/images/projects/tep-exercise.jpg"
-import tkaInfiEduImg from "@/assets/images/projects/tka-infiedu.jpg"
-import toeflInfiEduImg from "@/assets/images/projects/toefl-infiedu.jpg"
+const { openLightbox } = useLightbox()
 
-/* ======================================================
-   PROJECTS
-====================================================== */
-
-const projects = [
-  {
-    id: 1,
-    featured: true,
-    title: "TEP Exercise",
-    subtitle: "Online TOEFL ITP Simulation Platform",
-    description:
-      "A web-based TOEFL ITP practice platform featuring Listening, Structure, Reading, Full Test, automatic score conversion, countdown timer, and detailed result analysis. Built to help learners prepare for the TOEFL ITP examination through an interactive Computer-Based Test experience.",
-    techStack: [
-      "Vue.js",
-      "Vite",
-      "JavaScript",
-      "CSS",
-      "Firebase"
-    ],
-    features: [
-      "Listening Test",
-      "Structure Test",
-      "Reading Test",
-      "Full Test",
-      "Score Conversion",
-      "Timer",
-      "Review Answers",
-      "Responsive Design"
-    ],
-    image: tepExerciseImg,
-    demoLink: "https://tepexercise.vercel.app/",
-    codeLink: "#"
-  },
-  {
-    id: 2,
-    featured: false,
-    title: "TKA InfiEdu",
-    subtitle: "Computer-Based Test Platform",
-    description:
-      "An interactive Computer-Based Test platform designed for Indonesian junior and senior high school students based on the latest TKA blueprint. The system provides subject-based practice, full simulations, timers, automatic scoring, and a modern user experience.",
-    techStack: [
-      "Vue.js",
-      "Vite",
-      "JavaScript",
-      "CSS"
-    ],
-    features: [
-      "SMP & SMA Modules",
-      "Mathematics",
-      "Bahasa Indonesia",
-      "English",
-      "Science",
-      "Full Simulation",
-      "Question Navigation",
-      "Automatic Scoring"
-    ],
-    image: tkaInfiEduImg,
-    demoLink: "#",
-    codeLink: "#"
-  },
-  {
-    id: 3,
-    featured: false,
-    title: "TOEFL InfiEdu",
-    subtitle: "TOEFL Learning Platform",
-    description:
-      "A modern web platform providing TOEFL learning materials, practice questions, and simulation tests. Designed to improve English proficiency through structured learning resources and interactive exercises.",
-    techStack: [
-      "Vue.js",
-      "Vite",
-      "JavaScript",
-      "CSS",
-      "Firebase"
-    ],
-    features: [
-      "Learning Modules",
-      "Practice Tests",
-      "Interactive Exercises",
-      "User Dashboard",
-      "Responsive Interface",
-      "Progress Tracking"
-    ],
-    image: toeflInfiEduImg,
-    demoLink: "#",
-    codeLink: "#"
-  }
-]
+const openGallery = (proj, index) => {
+  openLightbox(
+    proj.gallery.map((shot) => shot.src),
+    index,
+    proj.gallery.map((shot) => `${proj.title} — ${shot.caption}`)
+  )
+}
 </script>

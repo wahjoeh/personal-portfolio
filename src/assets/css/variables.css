@@ -1,51 +1,78 @@
-/* =====================================
-   LIGHT THEME
-===================================== */
+/* =====================================================
+   DESIGN TOKENS
+   Light = cool paper · Dark = midnight
+===================================================== */
 
-:root{
+:root {
+  --bg: #f2f5fb;
+  --bg-2: #e6ecf6;
+  --surface: #fbfcff;
+  --surface-2: #eff3fa;
+  --ink: #0c1428;
+  --ink-2: #2c3650;
+  --muted: #5e6884;
+  --line: #d9e0ee;
+  --line-strong: #bfc9de;
 
-    --bg:#F8FAFC;
-    --surface:#FFFFFF;
-    --surface-2:#EFF6FF;
+  --accent: #2f5bff;
+  --accent-strong: #1c44e0;
+  --accent-soft: color-mix(in oklab, var(--accent) 13%, transparent);
+  --on-accent: #ffffff;
+  --navy: #1f2b5c;
+  --sky: #7cc4ff;
 
-    --text:#111827;
-    --text-light:#6B7280;
+  --inverse-bg: #0b1330;
+  --inverse-ink: #eef3ff;
+  --inverse-muted: #8f9bbd;
+  --inverse-line: #1f2a4d;
 
-    --primary:#2563EB;
-    --primary-light:#60A5FA;
+  --shadow-sm: 0 1px 2px rgb(12 20 40 / 0.06), 0 2px 8px rgb(12 20 40 / 0.04);
+  --shadow: 0 14px 34px -16px rgb(12 20 40 / 0.22);
+  --shadow-lg: 0 40px 80px -30px rgb(12 20 40 / 0.35);
 
-    --border:#E5E7EB;
+  --radius-sm: 12px;
+  --radius: 20px;
+  --radius-lg: 28px;
 
-    --shadow:
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
-        0 15px 45px rgba(15,23,42,.08);
+  --container: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --nav-h: 76px;
 
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
 }
 
-/* =====================================
-   DARK THEME
-===================================== */
+[data-theme="dark"] {
+  --bg: #070b16;
+  --bg-2: #0c1222;
+  --surface: #10172a;
+  --surface-2: #161f36;
+  --ink: #eef3ff;
+  --ink-2: #c7d1ea;
+  --muted: #8b97b5;
+  --line: #1e2840;
+  --line-strong: #2e3a58;
 
-body.dark{
+  --accent: #5b82ff;
+  --accent-strong: #84a1ff;
+  --accent-soft: color-mix(in oklab, var(--accent) 16%, transparent);
+  --navy: #a9b8ff;
+  --sky: #7cc4ff;
 
-    --bg:#0F172A;
+  --inverse-bg: #0f1832;
+  --inverse-ink: #eef3ff;
+  --inverse-muted: #8b97b5;
+  --inverse-line: #24305a;
 
-    --surface:#1E293B;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow: 0 18px 40px -18px rgb(0 0 0 / 0.7);
+  --shadow-lg: 0 40px 90px -30px rgb(0 0 0 / 0.85);
 
-    --surface-2:#172554;
-
-    --text:#F8FAFC;
-
-    --text-light:#CBD5E1;
-
-    --primary:#3B82F6;
-
-    --primary-light:#60A5FA;
-
-    --border:#334155;
-
-    --shadow:
-
-        0 20px 55px rgba(0,0,0,.45);
-
+  color-scheme: dark;
 }

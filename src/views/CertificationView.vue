@@ -1,11 +1,8 @@
 <template>
-
-<section id="certification">
-
-</section>
-
+    <Certification />
 </template>
 
 <script setup>
 
+import Certification from "@/components/sections/Certification.vue"
 </script>

@@ -1,127 +1,104 @@
 <template>
-  <header class="navbar" :class="{ scrolled: isScrolled }">
-    <!-- =======================
-         LOGO
-    ======================== -->
-    <div class="navbar-left">
-      <RouterLink to="/" class="logo">
-        <div class="logo-icon">
-          <i class="fa-solid fa-code"></i>
-        </div>
-
-        <div class="logo-text">
-          <span>Wahyu Hendrawan</span>
-        </div>
+  <header class="nav" :class="{ scrolled: isScrolled, 'menu-open': showMenu }">
+    <div class="nav-inner container">
+      <!-- LOGO -->
+      <RouterLink to="/" class="nav-logo" aria-label="Wahyu Hendrawan — Home">
+        <span class="nav-logo-mark">W</span>
+        <span class="nav-logo-text">
+          Wahyu Hendrawan
+          <small>Educator · Developer</small>
+        </span>
       </RouterLink>
-    </div>
 
-    <!-- =======================
-         DESKTOP MENU
-    ======================== -->
-    <nav class="navbar-center">
-      <RouterLink
-        v-for="item in menu"
-        :key="item.path"
-        :to="item.path"
-        class="nav-link"
-        :class="{ active: route.path === item.path }"
-      >
-        <i :class="item.icon"></i>
-        <span>{{ item.label }}</span>
-      </RouterLink>
-    </nav>
-
-    <!-- =======================
-         RIGHT
-    ======================== -->
-    <div class="navbar-right">
-
-      <button class="circle-btn" @click="openSearch">
-        <i class="fa-solid fa-magnifying-glass"></i>
-      </button>
-
-      <button
-        class="circle-btn"
-        @click="toggleTheme"
-      >
-        <i
-          :class="
-            darkMode
-              ? 'fa-regular fa-sun'
-              : 'fa-regular fa-moon'
-          "
-        ></i>
-      </button>
-
-    </div>
-
-    <!-- =======================
-         MOBILE BUTTON
-    ======================== -->
-
-    <button
-      class="mobile-menu-btn"
-      @click="showMenu = !showMenu"
-    >
-      <i class="fa-solid fa-bars"></i>
-    </button>
-
-    <!-- =======================
-         MOBILE MENU
-    ======================== -->
-
-    <transition name="mobile">
-
-      <div
-        class="mobile-menu"
-        v-if="showMenu"
-      >
-
+      <!-- DESKTOP LINKS -->
+      <nav class="nav-links" aria-label="Main">
         <RouterLink
-          v-for="item in menu"
+          v-for="item in navigation"
           :key="item.path"
           :to="item.path"
-          @click="showMenu = false"
+          class="nav-link"
+          :class="{ active: route.path === item.path }"
         >
-
-          <i :class="item.icon"></i>
-
           {{ item.label }}
-
         </RouterLink>
+      </nav>
 
+      <!-- ACTIONS -->
+      <div class="nav-actions">
+        <button class="nav-search" aria-label="Search pages" @click="openSearch">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>Search</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button
+          class="nav-icon"
+          :aria-label="darkMode ? 'Switch to light mode' : 'Switch to dark mode'"
+          @click="toggleTheme"
+        >
+          <Transition name="theme-icon" mode="out-in">
+            <i v-if="darkMode" key="sun" class="fa-regular fa-sun"></i>
+            <i v-else key="moon" class="fa-regular fa-moon"></i>
+          </Transition>
+        </button>
+
+        <button
+          class="nav-icon nav-burger"
+          :aria-label="showMenu ? 'Close menu' : 'Open menu'"
+          :aria-expanded="showMenu"
+          @click="showMenu = !showMenu"
+        >
+          <span></span>
+          <span></span>
+        </button>
       </div>
+    </div>
 
-    </transition>
+    <!-- MOBILE MENU -->
+    <Transition name="mobile">
+      <div v-if="showMenu" class="mobile-menu">
+        <nav class="container">
+          <RouterLink
+            v-for="(item, i) in navigation"
+            :key="item.path"
+            :to="item.path"
+            class="mobile-link"
+            :class="{ active: route.path === item.path }"
+            :style="{ '--i': i }"
+            @click="showMenu = false"
+          >
+            <small>0{{ i + 1 }}</small>
+            {{ item.label }}
+            <i class="fa-solid fa-arrow-right"></i>
+          </RouterLink>
 
-    <!-- =======================
-         SEARCH OVERLAY
-    ======================== -->
+          <div class="mobile-foot" :style="{ '--i': navigation.length }">
+            <a :href="cvLink" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+              <i class="fa-solid fa-file-arrow-down"></i>
+              Download CV
+            </a>
+          </div>
+        </nav>
+      </div>
+    </Transition>
 
-    <transition name="search-fade">
-      <div
-        v-if="searchOpen"
-        class="search-overlay"
-        @click.self="closeSearch"
-      >
-        <div class="search-panel">
+    <!-- SEARCH -->
+    <Transition name="search-fade">
+      <div v-if="searchOpen" class="search-overlay" @click.self="closeSearch">
+        <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search pages">
           <div class="search-input-wrap">
             <i class="fa-solid fa-magnifying-glass"></i>
-
             <input
               ref="searchInputRef"
               v-model="searchQuery"
               type="text"
-              placeholder="Search pages... (Skills, Projects, Experience...)"
+              placeholder="Search pages… try “vue”, “toefl”, “unesa”"
               @keydown.esc="closeSearch"
-              @keydown.enter="goToFirstResult"
+              @keydown.enter="goToSelected"
               @keydown.down.prevent="moveSelection(1)"
               @keydown.up.prevent="moveSelection(-1)"
             >
-
-            <button class="search-close" @click="closeSearch">
-              <i class="fa-solid fa-xmark"></i>
-            </button>
+            <kbd>Esc</kbd>
           </div>
 
           <div class="search-results">
@@ -134,82 +111,59 @@
               @click="closeSearch"
               @mouseenter="selectedIndex = index"
             >
-              <div class="search-result-icon">
-                <i :class="item.icon"></i>
-              </div>
-
-              <div class="search-result-text">
+              <span class="search-result-icon"><i :class="item.icon"></i></span>
+              <span class="search-result-text">
                 <strong>{{ item.label }}</strong>
                 <span>{{ item.description }}</span>
-              </div>
-
+              </span>
               <i class="fa-solid fa-arrow-right search-result-arrow"></i>
             </RouterLink>
 
             <p v-if="searchQuery && searchResults.length === 0" class="search-empty">
-              No pages found for "{{ searchQuery }}"
+              No pages found for “{{ searchQuery }}”
             </p>
+          </div>
+
+          <div class="search-foot">
+            <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+            <span><kbd>Enter</kbd> open</span>
           </div>
         </div>
       </div>
-    </transition>
-
+    </Transition>
   </header>
 </template>
 
 <script setup>
-import { ref, computed, nextTick, onMounted, onBeforeUnmount } from "vue"
+import { ref, computed, nextTick, watch, onMounted, onBeforeUnmount } from "vue"
 import { RouterLink, useRoute, useRouter } from "vue-router"
+import { navigation, cvLink } from "@/data/site"
 
 const route = useRoute()
 const router = useRouter()
 
 const showMenu = ref(false)
-const darkMode = ref(false)
 const isScrolled = ref(false)
+const darkMode = ref(document.documentElement.getAttribute("data-theme") === "dark")
 
-const menu = [
+/* ======================================================
+   THEME
+====================================================== */
 
-  {
-    label: "Skills",
-    path: "/skills",
-    icon: "fa-solid fa-code"
-  },
-
-  {
-    label: "Projects",
-    path: "/projects",
-    icon: "fa-solid fa-layer-group"
-  },
-
-  {
-    label: "Experience",
-    path: "/experience",
-    icon: "fa-solid fa-briefcase"
-  },
-
-  {
-    label: "Organization",
-    path: "/organization",
-    icon: "fa-solid fa-users"
-  },
-
-  {
-    label: "Education",
-    path: "/education",
-    icon: "fa-solid fa-graduation-cap"
-  },
-
-  {
-    label: "Contact",
-    path: "/contact",
-    icon: "fa-solid fa-envelope"
+const toggleTheme = () => {
+  darkMode.value = !darkMode.value
+  const theme = darkMode.value ? "dark" : "light"
+  document.documentElement.setAttribute("data-theme", theme)
+  try {
+    localStorage.setItem("theme", theme)
+  } catch {
+    /* storage unavailable — theme still applies for this visit */
   }
-
-]
+}
 
 /* ======================================================
    SEARCH
+   Add new keywords here when the content changes.
 ====================================================== */
 
 const searchOpen = ref(false)
@@ -217,9 +171,14 @@ const searchQuery = ref("")
 const searchInputRef = ref(null)
 const selectedIndex = ref(0)
 
-/* Index halaman + kata kunci yang bisa dicari.
-   Tambahkan kata kunci baru di sini kalau kontennya berubah. */
 const searchIndex = [
+  {
+    label: "Home",
+    path: "/",
+    icon: "fa-solid fa-house",
+    description: "Overview, highlights & selected work",
+    keywords: ["home", "about", "wahyu", "hendrawan", "overview", "cv", "resume"]
+  },
   {
     label: "Skills",
     path: "/skills",
@@ -235,10 +194,11 @@ const searchIndex = [
     label: "Projects",
     path: "/projects",
     icon: "fa-solid fa-layer-group",
-    description: "TEP Exercise, TKA InfiEdu, TOEFL InfiEdu",
+    description: "TEXO (TEP Exercise Online), TKA InfiEdu, TOEFL InfiEdu",
     keywords: [
-      "projects", "project", "tep exercise", "tka infiedu", "toefl infiedu",
-      "toefl", "toefl itp", "vue", "firebase", "vite", "cbt"
+      "projects", "project", "texo", "tep exercise", "tka infiedu", "toefl infiedu",
+      "toefl", "toefl itp", "vue", "firebase", "supabase", "postgresql", "vite", "cbt",
+      "study planner", "spaced repetition", "leaderboard"
     ]
   },
   {
@@ -248,7 +208,8 @@ const searchIndex = [
     description: "Teaching & administration work experience",
     keywords: [
       "experience", "infinity education", "wijaya putra", "ketintang",
-      "nis indonesia", "teacher", "administration", "tutor", "english teacher"
+      "nis indonesia", "teacher", "administration", "tutor", "english teacher",
+      "kampus mengajar"
     ]
   },
   {
@@ -268,39 +229,53 @@ const searchIndex = [
     description: "Academic background & timeline",
     keywords: [
       "education", "unesa", "state university of surabaya",
-      "universitas terbuka", "open university", "sma", "senior high school"
+      "universitas terbuka", "open university", "sma", "senior high school", "gpa"
+    ]
+  },
+  {
+    label: "Achievements",
+    path: "/certifications",
+    icon: "fa-solid fa-trophy",
+    description: "TOEFL ITP 560, competition awards & recognition",
+    keywords: [
+      "certificates", "certification", "certificate", "toefl", "toefl itp", "itp", "ets", "560", "cefr", "b2",
+      "english proficiency", "score", "sertifikat",
+      "achievements", "awards", "award", "juara", "prestasi", "innovilleague",
+      "essay", "esai", "udayana", "inovasi sains", "ambassador", "duta", "mbkm", "pmma"
     ]
   },
   {
     label: "Contact",
     path: "/contact",
     icon: "fa-solid fa-envelope",
-    description: "WhatsApp, Instagram & Telegram",
+    description: "WhatsApp, Telegram, Instagram & LinkedIn",
     keywords: [
-      "contact", "whatsapp", "instagram", "telegram", "email", "reach out"
+      "contact", "whatsapp", "instagram", "telegram", "linkedin", "email", "reach out", "hire"
     ]
   }
 ]
 
 const searchResults = computed(() => {
   const q = searchQuery.value.trim().toLowerCase()
-
   if (!q) return searchIndex
 
-  return searchIndex.filter((item) => {
-    if (item.label.toLowerCase().includes(q)) return true
-    return item.keywords.some((keyword) => keyword.includes(q))
-  })
+  return searchIndex.filter(
+    (item) =>
+      item.label.toLowerCase().includes(q) ||
+      item.keywords.some((keyword) => keyword.includes(q))
+  )
+})
+
+watch(searchQuery, () => {
+  selectedIndex.value = 0
 })
 
 const openSearch = () => {
+  showMenu.value = false
   searchOpen.value = true
   searchQuery.value = ""
   selectedIndex.value = 0
-
-  nextTick(() => {
-    searchInputRef.value?.focus()
-  })
+  nextTick(() => searchInputRef.value?.focus())
 }
 
 const closeSearch = () => {
@@ -310,52 +285,51 @@ const closeSearch = () => {
 const moveSelection = (dir) => {
   const max = searchResults.value.length - 1
   if (max < 0) return
-
   selectedIndex.value = Math.min(Math.max(selectedIndex.value + dir, 0), max)
 }
 
-const goToFirstResult = () => {
+const goToSelected = () => {
   const target = searchResults.value[selectedIndex.value]
   if (!target) return
-
   router.push(target.path)
   closeSearch()
 }
 
-const handleGlobalShortcut = (e) => {
+/* ======================================================
+   GLOBAL LISTENERS
+====================================================== */
+
+const handleKeydown = (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     e.preventDefault()
-    openSearch()
+    searchOpen.value ? closeSearch() : openSearch()
   }
-}
-
-const toggleTheme = () => {
-
-  darkMode.value = !darkMode.value
-
-  document.body.classList.toggle("dark")
-
+  if (e.key === "Escape") showMenu.value = false
 }
 
 const handleScroll = () => {
-
-  isScrolled.value = window.scrollY > 20
-
+  isScrolled.value = window.scrollY > 12
 }
 
+watch(showMenu, (open) => {
+  document.documentElement.style.overflow = open ? "hidden" : ""
+})
+
+watch(
+  () => route.path,
+  () => {
+    showMenu.value = false
+  }
+)
+
 onMounted(() => {
-
-  window.addEventListener("scroll", handleScroll)
-  window.addEventListener("keydown", handleGlobalShortcut)
-
+  window.addEventListener("scroll", handleScroll, { passive: true })
+  window.addEventListener("keydown", handleKeydown)
   handleScroll()
-
 })
 
 onBeforeUnmount(() => {
-
   window.removeEventListener("scroll", handleScroll)
-  window.removeEventListener("keydown", handleGlobalShortcut)
-
+  window.removeEventListener("keydown", handleKeydown)
 })
 </script>

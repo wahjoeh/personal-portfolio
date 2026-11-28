@@ -65,15 +65,18 @@ const router = createRouter({
 
     ],
 
-    scrollBehavior(){
+    scrollBehavior(to, from, savedPosition){
 
-        return{
+        if (savedPosition) return savedPosition
 
-            top:0,
-
-            behavior:"smooth"
-
+        // wait for the page transition before jumping to an anchor
+        if (to.hash) {
+            return new Promise((resolve) => {
+                setTimeout(() => resolve({ el: to.hash, top: 110, behavior: "smooth" }), 600)
+            })
         }
+
+        return { top:0 }
 
     }
 

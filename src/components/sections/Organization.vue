@@ -1,87 +1,76 @@
 <template>
-  <section class="organization" id="organization">
-    <div class="section-title">
-      <span>Organization</span>
-      <h2>Organizational Experience</h2>
-      <p>
-        Leadership and involvement across university units, student
-        associations, and communities that shaped my collaboration,
-        coordination, and event management skills.
-      </p>
-    </div>
+  <div class="page">
+    <PageHeader eyebrow="Organization" index="04 / 07">
+      <template #title>Leading <em>beyond</em> the classroom.</template>
+      Leadership and involvement across university units, student associations,
+      and communities that shaped my collaboration, coordination, and event
+      management skills.
+    </PageHeader>
 
-    <div class="organization-container">
-      <div
-        v-for="(org, index) in organizations"
-        :key="org.id"
-        class="org-item"
-      >
-        <!-- MARKER -->
-        <div class="org-marker">
-          <div class="org-dot" :class="{ 'has-logo': org.logo }">
-            <img v-if="org.logo" :src="org.logo" :alt="org.name">
-            <i v-else :class="org.icon"></i>
-          </div>
-          <div v-if="index !== organizations.length - 1" class="org-line"></div>
-        </div>
-
-        <!-- CARD -->
-        <div class="org-card">
-          <div class="org-card-top">
-            <div>
-              <h3>{{ org.role }}</h3>
-              <h4>{{ org.name }}</h4>
+    <section class="section org-section">
+      <div class="container">
+        <div class="org-list">
+          <article
+            v-for="(org, index) in organizations"
+            :key="org.id"
+            class="card org-card"
+            :class="{ 'has-gallery': org.images.length, featured: index < 2 }"
+            v-reveal="(index % 2) * 80"
+            v-spotlight
+          >
+            <div class="org-top">
+              <img :src="org.logo" :alt="org.name" class="org-logo" loading="lazy">
+              <span class="org-period">{{ org.period }}</span>
             </div>
 
-            <span class="org-period">{{ org.period }}</span>
-          </div>
+            <h3>{{ org.role }}</h3>
+            <h4>{{ org.name }}</h4>
+            <p>{{ org.description }}</p>
 
-          <p>{{ org.description }}</p>
+            <div class="chips">
+              <span v-for="tag in org.tags" :key="tag" class="chip">{{ tag }}</span>
+            </div>
 
-          <div class="org-tags">
-            <span v-for="tag in org.tags" :key="tag">{{ tag }}</span>
-          </div>
-
-          <!-- BUTTON (only for orgs that have gallery/detail data) -->
-          <div v-if="org.images && org.images.length" class="org-footer">
-            <button
-              type="button"
-              class="org-more"
-              @click="toggleCard(org.id)"
-            >
-              {{ openCard === org.id ? 'Hide Details' : 'See Details' }}
-              <i
-                class="fa-solid"
-                :class="openCard === org.id ? 'fa-chevron-up' : 'fa-chevron-down'"
-              ></i>
-            </button>
-          </div>
-
-          <!-- DETAIL (gallery + extra notes) -->
-          <transition name="org-expand">
-            <div v-if="openCard === org.id" class="org-detail">
-              <div class="org-gallery">
+            <div v-if="org.images.length" class="org-gallery">
+              <button
+                v-for="(image, i) in org.images.map(toPhoto)"
+                :key="i"
+                class="org-shot"
+                :aria-label="`Open photo ${i + 1} of ${org.name}`"
+                @click="openOrgGallery(org, i)"
+              >
                 <img
-                  v-for="(image, i) in org.images"
-                  :key="i"
-                  :src="image"
-                  :alt="org.name"
+                  :src="image.src"
+                  :alt="image.caption || org.name"
+                  :style="image.pos ? { objectPosition: image.pos } : null"
+                  loading="lazy"
                 >
-              </div>
-
-              <ul v-if="org.details && org.details.length" class="org-detail-list">
-                <li v-for="(item, i) in org.details" :key="i">{{ item }}</li>
-              </ul>
+              </button>
             </div>
-          </transition>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </template>
 
 <script setup>
-import { ref } from "vue"
+import PageHeader from "@/components/ui/PageHeader.vue"
+import { useLightbox } from "@/composables/useLightbox"
+
+const { openLightbox } = useLightbox()
+
+// a gallery item is either an image import or { src, caption, pos }
+const toPhoto = (image) => (typeof image === "string" ? { src: image } : image)
+
+const openOrgGallery = (org, index) => {
+  const photos = org.images.map(toPhoto)
+  openLightbox(
+    photos.map((photo) => photo.src),
+    index,
+    photos.map((photo) => (photo.caption ? `${org.name} — ${photo.caption}` : org.name))
+  )
+}
 
 /* ======================================================
    LOGOS
@@ -98,27 +87,18 @@ import osisLogo from "@/assets/images/organization/osis-logo.png"
    GALLERY — UKM Protocol Unit
 ====================================================== */
 
-import protocol1 from "@/assets/images/organization/protocol1.jpg"
-import protocol2 from "@/assets/images/organization/protocol2.jpg"
-import protocol3 from "@/assets/images/organization/protocol3.jpg"
+import protocolPti from "@/assets/images/organization/protocol-pti-2025.webp"
+import protocolKonaspi from "@/assets/images/organization/protocol-konaspi-2024.webp"
+import protocolGraduation from "@/assets/images/organization/protocol-graduation.webp"
 
 /* ======================================================
    GALLERY — Academic Mobility Ambassador
 ====================================================== */
 
-import ambassador1 from "@/assets/images/organization/ambassador1.jpg"
-import ambassador2 from "@/assets/images/organization/ambassador2.jpg"
-import ambassador3 from "@/assets/images/organization/ambassador3.jpg"
+import ambassador2025 from "@/assets/images/organization/ambassador-2025.webp"
+import ambassadorMuri from "@/assets/images/organization/ambassador-muri-2024.webp"
+import ambassadorExhibition from "@/assets/images/organization/ambassador-exhibition.webp"
 
-/* ======================================================
-   ACCORDION
-====================================================== */
-
-const openCard = ref(null)
-
-const toggleCard = (id) => {
-  openCard.value = openCard.value === id ? null : id
-}
 
 /* ======================================================
    ORGANIZATIONS
@@ -140,9 +120,9 @@ const organizations = [
       "Event Management"
     ],
     images: [
-      protocol1,
-      protocol2,
-      protocol3
+      { src: protocolPti, caption: "Protocol team at PTI 2025, Surabaya (19–21 Nov 2025)", pos: "40% center" },
+      { src: protocolKonaspi, caption: "Protocol crew at KONASPI XI 2024, the National Education Convention at Graha UNESA", pos: "center 72%" },
+      { src: protocolGraduation, caption: "On duty at the UNESA graduation ceremony", pos: "center 60%" }
     ],
     details: []
   },
@@ -161,9 +141,9 @@ const organizations = [
       "Administration"
     ],
     images: [
-      ambassador1,
-      ambassador2,
-      ambassador3
+      { src: ambassador2025, caption: "Academic Mobility Ambassadors 2025 at the UNESA main campus" },
+      { src: ambassadorMuri, caption: "MURI record event for MBKM products, Surabaya (3 Feb 2024)" },
+      { src: ambassadorExhibition, caption: "Ambassador team at the MBKM exhibition booth with the MURI record award" }
     ],
     details: []
   },
