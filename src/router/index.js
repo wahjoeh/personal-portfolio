@@ -61,6 +61,12 @@ const router = createRouter({
             path:"/contact",
             name:"contact",
             component:ContactView
+        },
+
+        // unknown address: send visitors home instead of a blank page
+        {
+            path:"/:pathMatch(.*)*",
+            redirect:"/"
         }
 
     ],
