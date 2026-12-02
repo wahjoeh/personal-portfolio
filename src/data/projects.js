@@ -11,6 +11,14 @@ import texoPlan from "@/assets/images/projects/texo/plan.webp"
 import texoLesson from "@/assets/images/projects/texo/lesson-reading.webp"
 import texoStructure from "@/assets/images/projects/texo/structure-test.webp"
 import texoReading from "@/assets/images/projects/texo/reading-test.webp"
+import nwLineup from "@/assets/images/projects/nightwarden/lineup.webp"
+import nwQuiz from "@/assets/images/projects/nightwarden/quiz-picture.webp"
+import nwPlay from "@/assets/images/projects/nightwarden/play-easy.webp"
+import nwNotebook from "@/assets/images/projects/nightwarden/notebook.webp"
+import nwEvidence from "@/assets/images/projects/nightwarden/evidence.webp"
+import nwMedium from "@/assets/images/projects/nightwarden/play-medium.webp"
+import nwHard from "@/assets/images/projects/nightwarden/play-hard.webp"
+import nwMobile from "@/assets/images/projects/nightwarden/mobile.webp"
 import tkaInfiEduImg from "@/assets/images/projects/tka-infiedu.jpg"
 import toeflInfiEduImg from "@/assets/images/projects/toefl-infiedu.jpg"
 
@@ -47,6 +55,39 @@ export default [
     url: "tepexercise.vercel.app",
     demoLink: "https://tepexercise.vercel.app/",
     codeLink: ""
+  },
+  {
+    id: 4,
+    featured: false,
+    title: "Night Warden",
+    subtitle: "Descriptive Text Detective Game",
+    description:
+      "A browser game that turns descriptive text into detective work. As the night warden, learners walk a dark prison, answer prisoners' English challenges to earn clues, and read descriptions of the escapee's appearance — height, hair, facial features, clothes, and marks, including negatives (\"He isn't wearing a hat\") and comparisons (\"He is taller than me\"). They then match every clue to the right face in a police line-up. Every case is generated so each decoy breaks exactly one clue, three tiers add liars, locked doors, power cuts, and hidden notes, and an Indonesian translation is always one key away. Designed and built from scratch — game design, content, art, and code.",
+    techStack: ["JavaScript", "HTML5 Canvas", "CSS", "Web Audio API", "Web Speech API"],
+    features: [
+      "Descriptive Text Clues",
+      "Police Line-up Deduction",
+      "Procedural Cases",
+      "8 English Challenge Types",
+      "Evidence Mini Games",
+      "Easy, Medium & Hard Tiers",
+      "One-key Indonesian Translation",
+      "Keyboard & Touch Controls"
+    ],
+    image: nwLineup,
+    gallery: [
+      { src: nwLineup, caption: "The line-up — match every descriptive clue to the right suspect" },
+      { src: nwQuiz, caption: "An English challenge: pick the face that fits the description" },
+      { src: nwPlay, caption: "Patrolling the prison at night to question prisoners" },
+      { src: nwNotebook, caption: "The notebook collects every clue about the escapee" },
+      { src: nwEvidence, caption: "Evidence mini game: unscramble the word to open the prisoner file" },
+      { src: nwMedium, caption: "Medium tier — a bigger prison with a minimap and locked doors" },
+      { src: nwHard, caption: "Hard tier — a huge prison searched by flashlight" },
+      { src: nwMobile, caption: "Playable on phones with drag-to-walk touch controls" }
+    ],
+    url: "github.com/wahjoeh/nightwarden",
+    demoLink: "",
+    codeLink: "https://github.com/wahjoeh/nightwarden"
   },
   {
     id: 2,

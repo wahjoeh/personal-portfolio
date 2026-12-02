@@ -2,8 +2,9 @@
   <div class="page">
     <PageHeader eyebrow="Portfolio" index="02 / 07">
       <template #title>Featured <em>projects.</em></template>
-      A selection of web platforms I've built — from TOEFL simulation systems
-      to computer-based test platforms for schools.
+      A selection of web platforms and games I've built — from TOEFL
+      preparation systems and an English detective game to computer-based
+      test platforms for schools.
     </PageHeader>
 
     <section class="section proj-section">

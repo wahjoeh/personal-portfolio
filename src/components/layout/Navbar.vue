@@ -194,9 +194,10 @@ const searchIndex = [
     label: "Projects",
     path: "/projects",
     icon: "fa-solid fa-layer-group",
-    description: "TEXO (TEP Exercise Online), TKA InfiEdu, TOEFL InfiEdu",
+    description: "TEXO (TEP Exercise Online), Night Warden, TKA InfiEdu, TOEFL InfiEdu",
     keywords: [
       "projects", "project", "texo", "tep exercise", "tka infiedu", "toefl infiedu",
+      "night warden", "nightwarden", "game", "descriptive text", "canvas",
       "toefl", "toefl itp", "vue", "firebase", "supabase", "postgresql", "vite", "cbt",
       "study planner", "spaced repetition", "leaderboard"
     ]

@@ -100,7 +100,7 @@
             <span class="hero-float-icon dark"><i class="fa-brands fa-vuejs"></i></span>
             <span>
               <strong>Vue · Supabase</strong>
-              <small>3 platforms shipped</small>
+              <small>{{ projects.length }} learning projects built</small>
             </span>
           </div>
         </div>
@@ -410,7 +410,7 @@ const stats = ref([
   { label: "GPA", value: 3.88, decimals: 2, suffix: "/4", note: "Bachelor of English Education", display: "0.00" },
   { label: "Graduated in", value: 3.5, decimals: 1, suffix: "yrs", note: "Ahead of the 4-year schedule", display: "0.0" },
   { label: "Work roles", value: experiences.length, decimals: 0, suffix: "", note: "Teaching & administration", display: "0" },
-  { label: "Platforms", value: projects.length, decimals: 0, suffix: "", note: "Built for English learners", display: "0" }
+  { label: "Projects", value: projects.length, decimals: 0, suffix: "", note: "Built for English learners", display: "0" }
 ])
 
 const bentoRef = ref(null)
