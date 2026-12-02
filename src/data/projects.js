@@ -85,9 +85,9 @@ export default [
       { src: nwHard, caption: "Hard tier — a huge prison searched by flashlight" },
       { src: nwMobile, caption: "Playable on phones with drag-to-walk touch controls" }
     ],
-    url: "github.com/wahjoeh/nightwarden",
-    demoLink: "",
-    codeLink: "https://github.com/wahjoeh/nightwarden"
+    url: "nightwarden-game.vercel.app",
+    demoLink: "https://nightwarden-game.vercel.app/",
+    codeLink: ""
   },
   {
     id: 2,
